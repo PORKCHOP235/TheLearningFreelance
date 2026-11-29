@@ -20,6 +20,12 @@
   const voiceBtn = root.querySelector('.hq-voice');
   const card = root.querySelector('.hq-card');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Safari (every iPhone and iPad browser) can't handle this many 3D layers: it flickers and drops them.
+  // Those devices get a flat, 2D angled view of the same office instead.
+  const ua = navigator.userAgent;
+  const flat = /[?&]hqflat/.test(location.search) || /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || (/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android|Firefox/.test(ua)) || (matchMedia('(pointer: coarse)').matches && innerWidth < 760);
+  if (flat) panel.classList.add('hq-flat');
 
   const S = 'social-media-skills:';
   const AGENTS = {
@@ -27,6 +33,10 @@
       skills: ['small-business:content-strategy', S + 'social-strategy', S + 'batch-content-plan', 'small-business:marketing-monday'],
       hi: 'Hi, I’m Jonel. Welcome to the HQ! Click anyone to meet them.', how: 'Every Monday I use marketing-monday to plan the week and batch-content-plan to line up the posts.',
       tips: ['Start with one goal per month. More sales, more bookings, or more followers, not all three.', 'Give the team one hour a month of your time. That’s enough for the brief and approvals.'] },
+    maria: { name: 'Maria', role: 'CEO', label: 'Founder & CEO', step: 99, about: 'I run Virtual Business Management. I set the goals, sign off on budgets, and check in with the team every week.',
+      skills: ['small-business:business-pulse', 'small-business:monday-brief', 'small-business:growth-pulse', 'small-business:cash-flow-snapshot', 'small-business:report-pack'],
+      hi: 'Hi, I’m Maria, the boss. And that’s Truffle, our office piglet.', how: 'business-pulse and growth-pulse show me how every client is doing, and report-pack gives me the monthly numbers.',
+      tips: ['Review the numbers every Monday. Small problems stay small.', 'Hire for the step that slows you down most, not the one that sounds exciting.'] },
     ava: { name: 'Ava', role: 'Business analyst', step: 1, about: 'I study your business first: goals, audience, offers, and what competitors are doing.',
       skills: [S + 'brand-profile', S + 'audience-research', S + 'competitor-analysis', S + 'goals-and-kpis', S + 'social-strategy'],
       hi: 'Hi! I’m Ava. I make sure every post has a business reason behind it.', how: 'brand-profile captures your voice, audience-research finds your buyers, and goals-and-kpis turns it into numbers we track.',
@@ -145,6 +155,7 @@
       for (const tm of [...timers]) { tm.left -= dt; if (tm.left <= 0) { timers.delete(tm); tm.res(); } }
       for (const w of walkers.values()) step(w, dt);
       for (const c of cats) catStep(c, dt);
+      pigStep(dt);
       followTick(t);
       if (holder) { const w = walkers.get(holder); token.style.left = `${w.x}px`; token.style.top = `${w.y}px`; }
     }
@@ -299,15 +310,79 @@
     clearTimeout(el._t); el._t = setTimeout(() => { say.hidden = true; }, 2200);
   }
 
+
+  /* ---------- Maria checks in with Jonel now and then ---------- */
+  function goHome(id) {
+    const w = walkers.get(id);
+    const path = [...exitOf(w), ...ring(hallOf(w), w.out[w.out.length - 1]), ...rev(w.out).slice(1)];
+    w.at = 'seat';
+    return walk(id, path, 'Back to the office').then(() => sit(id));
+  }
+  async function mariaRounds() {
+    const talks = [
+      () => [`Jonel, how is the ${RUNS[run].client.toLowerCase()} campaign going?`, `On track, Maria. The ${RUNS[run].piece.toLowerCase()} goes out this week.`],
+      () => ['Great work this week. Let’s keep the quality high.', 'Thanks, Maria. I’ll tell the team.'],
+      () => ['Can I see the content report before Friday?', 'Max is finishing it. You’ll have it Thursday.'],
+    ];
+    let n = 0;
+    await wait(14000);
+    for (;;) {
+      if (!walkers.get('maria')) return;
+      await toVisit('maria', 'jonel');
+      const [q, a] = talks[n++ % talks.length]();
+      say('maria', q, { log: true });
+      await wait(3200);
+      say('jonel', a, { log: true });
+      await wait(3200);
+      await goHome('maria');
+      await wait(42000 + Math.random() * 15000);
+    }
+  }
+
+  /* ---------- Truffle the piglet wanders Maria's office ---------- */
+  const PIG_LOOP = [[1615, 540], [1720, 536], [1800, 546], [1822, 650], [1815, 778], [1720, 786], [1615, 776], [1612, 650]];
+  const OINKS = ['Oink!', 'Snort snort.', 'Oink? Snacks?', 'Squee!'];
+  const pigEl = root.querySelector('.hq-pig');
+  const pig = pigEl && { el: pigEl, x: 1800, y: 546, i: 2, path: [], rest: 4000 };
+  function pigStep(dt) {
+    if (!pig) return;
+    if (pig.path.length) {
+      let move = 0.06 * dt;
+      while (move > 0 && pig.path.length) {
+        const [tx, ty] = pig.path[0];
+        const dx = tx - pig.x, dy = ty - pig.y, d = Math.hypot(dx, dy);
+        if (d > 0.01) {
+          const r = cam.rz * Math.PI / 180;
+          pig.el.style.setProperty('--flip', dx * Math.cos(r) - dy * Math.sin(r) < 0 ? '-1' : '1');
+        }
+        if (d <= move) { pig.x = tx; pig.y = ty; pig.path.shift(); move -= d; } else { pig.x += dx / d * move; pig.y += dy / d * move; move = 0; }
+      }
+      pig.el.style.left = `${pig.x}px`; pig.el.style.top = `${pig.y}px`;
+      if (!pig.path.length) {
+        const nap = pig.i === 2 && Math.random() < 0.6;
+        pig.el.classList.remove('is-walking'); pig.el.classList.add(nap ? 'is-sleeping' : 'is-sitting');
+        pig.rest = nap ? 9000 + Math.random() * 6000 : 2500 + Math.random() * 4000;
+      }
+      return;
+    }
+    pig.rest -= dt;
+    if (pig.rest > 0) return;
+    const steps = (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 3));
+    const L = PIG_LOOP.length;
+    for (let k = 1; k <= Math.abs(steps); k++) pig.path.push(PIG_LOOP[(pig.i + Math.sign(steps) * k + L * 4) % L]);
+    pig.i = (pig.i + steps + L * 4) % L;
+    pig.el.classList.remove('is-sitting', 'is-sleeping'); pig.el.classList.add('is-walking');
+  }
+
   /* ---------- Fit and camera ---------- */
   let s = 1, sceneH = 600, follow = false, lastUserCam = 0, lastFollow = 0;
-  const cam = { rx: 50, rz: -12, z: 1, px: 0, py: 0 };
+  const cam = { rx: 50, rz: -12, z: 1, px: 0, py: 0, k: 0.62 };
   // Pan values that put floor point (x, y) in the middle of the box at zoom z.
   function aim(x, y, z = cam.z) {
     const r = cam.rz * Math.PI / 180, t = cam.rx * Math.PI / 180;
-    const dx = x - 780, dy = y - 520;
+    const dx = x - 940, dy = y - 520;
     const X = z * (dx * Math.cos(r) - dy * Math.sin(r));
-    const Y = z * (dx * Math.sin(r) + dy * Math.cos(r)) * Math.cos(t);
+    const Y = z * (dx * Math.sin(r) + dy * Math.cos(r)) * (flat ? cam.k : Math.cos(t));
     return { px: -X, py: sceneH / (2 * s) - 640 - Y + 45 * z };
   }
   const followBtn = root.querySelector('[data-cam="follow"]');
@@ -326,7 +401,7 @@
   }
   const HOME = { ...cam };
   function fit() {
-    s = Math.min(1, scene.clientWidth / 1880);
+    s = Math.min(1, scene.clientWidth / 2200);
     world.style.transform = `scale(${s})`;
     // Phones get a taller box, a close-up zoom, and a camera that follows the work.
     const small = s < 0.4;
@@ -350,6 +425,8 @@
     floor.style.setProperty('--z', String(c.z));
     floor.style.setProperty('--px', `${c.px}px`);
     floor.style.setProperty('--py', `${c.py}px`);
+    floor.style.setProperty('--k', String(c.k));
+    floor.style.setProperty('--ik', String(1 / c.k));
     const r = c.rz * Math.PI / 180, cx = Math.sin(r), cy = Math.cos(r);
     const front = { n: -cy > 0.15, s: cy > 0.15, e: cx > 0.15, w: -cx > 0.15 };
     for (const k of ['n', 's', 'e', 'w']) floor.style.setProperty(`--o${k}`, front[k] ? '0' : '1');
@@ -381,7 +458,7 @@
     if (a === 'out') setCam({ z: cam.z / 1.3 });
     if (a === 'left') setCam({ rz: cam.rz - 45 });
     if (a === 'right') setCam({ rz: cam.rz + 45 });
-    if (a === 'tilt') setCam({ rx: cam.rx > 60 ? 36 : cam.rx < 44 ? 50 : 68 });
+    if (a === 'tilt') setCam(flat ? { k: cam.k > 0.7 ? 0.5 : cam.k < 0.55 ? 0.62 : 0.8 } : { rx: cam.rx > 60 ? 36 : cam.rx < 44 ? 50 : 68 });
     if (a === 'reset') { setCam({ ...HOME }); lastUserCam = 0; }
   });
 
@@ -413,7 +490,7 @@
     drag.moved = true;
     scene.classList.add('is-dragging');
     if (drag.pan) setCam({ px: drag.start.px + dx / s, py: drag.start.py + dy / s });
-    else setCam({ rz: drag.start.rz + dx * 0.3, rx: drag.start.rx - dy * 0.22 });
+    else setCam(flat ? { rz: drag.start.rz + dx * 0.3, k: Math.min(0.85, Math.max(0.45, drag.start.k - dy * 0.003)) } : { rz: drag.start.rz + dx * 0.3, rx: drag.start.rx - dy * 0.22 });
   });
   function endDrag(e) {
     const wasClick = drag && !drag.moved && pts.size === 1;
@@ -422,15 +499,16 @@
     if (wasClick && e.type === 'pointerup') {
       // Pick the nearest visible person or cat to the tap, so small targets are easy to hit.
       let best = null;
-      root.querySelectorAll('.av, .hq-cat').forEach(el => {
-        const f = el.querySelector('.av-fig, .cat-svg');
+      root.querySelectorAll('.av, .hq-cat, .hq-pig').forEach(el => {
+        const f = el.querySelector('.av-fig, .cat-svg, .pig-svg');
         const r = f && f.getBoundingClientRect();
         if (!r || !r.width) return;
         const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
         const d = Math.hypot(dx, dy);
         if (d < 26 && (!best || d < best.d)) best = { d, el };
       });
-      if (best && best.el.classList.contains('hq-cat')) meow(best.el);
+      if (best && best.el.classList.contains('hq-pig')) { const say = best.el.querySelector('.cat-say'); say.textContent = `Truffle: ${OINKS[Math.floor(Math.random() * OINKS.length)]}`; say.hidden = false; clearTimeout(best.el._t); best.el._t = setTimeout(() => { say.hidden = true; }, 2200); }
+      else if (best && best.el.classList.contains('hq-cat')) meow(best.el);
       else if (best) select(best.el.dataset.agent);
     }
     if (!pts.size) drag = null;
@@ -554,7 +632,7 @@
     av.classList.add('is-selected');
     face.replaceChildren(av.querySelector('.av-fig').cloneNode(true));
     face.style.cssText = av.style.cssText.replace(/left:[^;]+;|top:[^;]+;/g, '');
-    card.querySelector('.hq-card-step').textContent = a.step ? `Step ${String(a.step).padStart(2, '0')}` : 'Team lead';
+    card.querySelector('.hq-card-step').textContent = a.label || (a.step ? `Step ${String(a.step).padStart(2, '0')}` : 'Team lead');
     card.querySelector('#hq-card-name').textContent = a.name;
     card.querySelector('.hq-card-role').textContent = a.role;
     card.querySelector('.hq-card-about').textContent = a.about;
@@ -640,4 +718,5 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.15 }).observe(root);
   requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
   loop();
+  mariaRounds();
 })();

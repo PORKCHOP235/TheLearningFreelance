@@ -498,3 +498,93 @@
 .hq-cam-ui button[aria-pressed="true"]{background:#fff;color:var(--navy)}
 @media(max-width:760px){.hq-cam-ui{flex-wrap:wrap;justify-content:center}.hq-cam-ui button{width:40px;height:40px}}
 @media(max-width:760px){.hq-cam-ui{flex-wrap:nowrap;gap:2px}.hq-cam-ui button{width:38px;height:38px}}
+
+/* ================= v9: stability — no coplanar layers, no filters in 3D ================= */
+.hq-scene{border-radius:0 0 4px 4px}
+.runner{transform:translateZ(.6px)}
+.of-floor,.kt-floor,.lg-floor{transform:translateZ(1.2px)}
+.of-rug,.lg-rug{transform:translateZ(2.4px)}
+.of-glow{transform:translateZ(3px)}
+.hq-lounge .hq-decal{transform:translate(-50%,-50%) translateZ(3.6px)}
+.hq-plant .pl,.cat-svg,.hq-espresso .bbi svg,.hq-prop .bbi svg,.hq-softbox .bbi>i,.hq-office.is-active .hq-lamp .bbi>i{filter:none}
+.av.is-selected .av-fig{filter:none;transform:scale(1.12)}
+.av-fig{transition:transform .3s var(--ease)}
+
+/* ================= Flat mode: 2D angled view for iPhone, iPad and Safari ================= */
+.hq-flat .hq-floor{transform:translate(var(--px),var(--py)) translateY(-30px) scale(var(--z)) scaleY(var(--k)) rotate(var(--rz));transform-style:flat}
+.hq-flat .hq-floor *{transform-style:flat}
+.hq-flat .bb{transform:rotate(calc(var(--rz) * -1)) scaleY(var(--ik)) translateY(calc(var(--lift, var(--bz, 0px)) * -.8))}
+.hq-flat .hq-doorsign{--lift:70px}
+.hq-flat .hq-token{--lift:130px}
+.hq-flat .hq-holo{--lift:24px}
+.hq-flat .b3>.s,.hq-flat .b3>.n,.hq-flat .b3>.e,.hq-flat .b3>.w,.hq-flat .hq-slab,
+.hq-flat .wall,.hq-flat .hq-ow,.hq-flat .hq-wallbrand,.hq-flat .of-art,.hq-flat .lap-s,.hq-flat .hq-board,
+.hq-flat .hq-pendant,.hq-flat .aq-lid,.hq-flat .aq-logo{display:none}
+.hq-flat .b3>.t{transform:none;box-shadow:0 6px 0 var(--side,#cfd6e6),0 8px 10px rgba(5,22,80,.12)}
+.hq-flat .desk>.t{box-shadow:0 6px 0 #e6e9f1,0 8px 10px rgba(5,22,80,.12)}
+.hq-flat .wall.screen,.hq-flat .wall.splash{display:block;transform:none}
+.hq-flat .runner,.hq-flat .of-floor,.hq-flat .kt-floor,.hq-flat .lg-floor,.hq-flat .of-rug,.hq-flat .lg-rug,.hq-flat .of-glow,
+.hq-flat .lap,.hq-flat .counter .sink,.hq-flat .island .fruit{transform:none}
+.hq-flat .hq-lounge .hq-decal{transform:translate(-50%,-50%)}
+.hq-flat .aq-front{transform:none;top:0;bottom:auto;height:100%}
+.hq-flat .hq-office::after{content:"";position:absolute;inset:0;border:5px solid #fff;box-shadow:0 0 0 1px #d6dae6,inset 0 0 0 1px #d6dae6;pointer-events:none}
+.hq-flat .av.is-seated .bbi{--sit:0px}
+.hq-flat .hq-base{box-shadow:0 0 0 10px #fff,0 0 0 11px #c9d3f0,0 30px 60px rgba(0,7,45,.35)}
+
+/* ================= v10: Maria's olive executive suite + Truffle the piglet ================= */
+.hq-world{width:2200px;margin-left:-1100px}
+.hq-floor{width:1880px}
+.hq-own,.hq-ows{width:1928px}
+.suite-floor{background:url(hq/floor-herringbone.svg) 0 0/56px 56px,#c9a87c;box-shadow:inset 0 0 0 4px #f4f5f8,inset 0 0 0 6px #5f7a3a}
+.hq-suite .of-rug{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 4px,transparent 4px 10px),#6b8a45;box-shadow:inset 0 0 0 5px #f5f0e1,inset 0 0 0 8px #4a6230}
+.hq-suite .of-art{width:120px;background:linear-gradient(135deg,#7d9b52,#3f5226 70%)}
+.hq-suite .of-glow{opacity:.55;background:radial-gradient(ellipse at 50% 35%,rgba(95,122,58,.35),transparent 70%)}
+.desk.exec{--top:#4a3423;--side:#f5f0e1;--side2:#e6dfcc}
+.desk.exec>.t{background:linear-gradient(120deg,#5a3f2b,#3e2a1c);box-shadow:inset 0 0 0 3px #c9a227}
+.hq-chair.exec .bbi>i{width:70px;height:66px;background:linear-gradient(180deg,#6b8a45,#3f5226);border-radius:22px 22px 10px 10px}
+.sofa.olive{--top:#6b8a45;--side:#4a6230;--side2:#3f5226}
+.sofa.olive.back{--top:#5f7a3a}
+.hq-suite .wall.solid{border-right-color:#5f7a3a}
+.av-ceo .av-body{background:linear-gradient(180deg,#5f7a3a,#4a6230)}
+.av-ceo .av-collar{width:18px;height:14px;margin-left:-9px;background:#f5f0e1;clip-path:polygon(0 0,100% 0,50% 100%)}
+.av-ceo .av-body::after{content:"";position:absolute;left:50%;top:16px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c9a227;box-shadow:0 7px 0 #c9a227}
+.pig-bed{position:absolute;width:52px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#f5f0e1 0 45%,#6b8a45 47% 100%);box-shadow:0 2px 0 #3f5226;transform:translateZ(2.6px)}
+.hq-flat .pig-bed{transform:none}
+.hq-pig{position:absolute;width:0;height:0}
+.hq-pig .bbi{width:44px;cursor:pointer}
+.pig-svg{display:block;width:44px;height:34px;transform:scaleX(var(--flip,1));overflow:visible}
+.pig-svg g{display:none}
+.hq-pig.is-walking .pose-walk,.hq-pig.is-sitting .pose-sit,.hq-pig.is-sleeping .pose-sleep{display:inline}
+.pig-svg .leg{transform-box:fill-box;transform-origin:top center}
+.hq-pig.is-walking .k1,.hq-pig.is-walking .k3{animation:cat-leg .28s infinite alternate}
+.hq-pig.is-walking .k2,.hq-pig.is-walking .k4{animation:cat-leg .28s infinite alternate-reverse}
+.hq-pig.is-walking .pig-svg{animation:hq-walkbob .18s infinite alternate}
+.hq-pig.is-sleeping .cat-z{display:block}
+.hq-pig .bbi{width:54px}.pig-svg{width:54px;height:42px}
+
+/* ================= v20: Three.js stroked-toon HQ ================= */
+.hq3d{position:relative;height:auto;min-height:420px;cursor:grab;background:radial-gradient(ellipse 70% 60% at 50% 55%,#eef1fa 0,#dfe4f2 55%,#c9d3f0 100%)}
+.hq3d.is-dragging,.hq3d:active{cursor:grabbing}
+.hq3d canvas{display:block;width:100%;height:100%;outline:none}
+.hq-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.lbl>*{transform:translate(-50%,0)}
+.lbl{transform-origin:0 0}
+.lbl .tag-bubble,.lbl .tag-pill{position:relative;left:0}
+.lbl .tag-pill{opacity:0;transition:opacity .3s;margin-top:4px}
+.lbl.is-working .tag-pill,.lbl.is-selected .tag-pill,.lbl.has-bubble .tag-pill{opacity:1}
+.lbl .tag-bubble{margin:0 0 4px;max-width:230px;transform:translate(-50%,-100%);position:absolute;top:0}
+.lbl .tag-pill{transform:translate(-50%,-100%)}
+.lbl.is-working .dot{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.lbl-pet .tag-bubble{border-top-color:#f472b6}
+.hq3d .hq-title{z-index:2}
+.hq-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:600 .95rem Inter,Arial,sans-serif;color:#123499}
+.hq-loading[hidden]{display:none}
+.hq-card-img{width:100%;height:100%;object-fit:contain;padding:6px}
+@media(max-width:760px){.hq3d{min-height:0}.hq3d .hq-title{display:none}}
+
+/* v21 colour pass: soft daylight sky behind the garden plot */
+.hq3d{background:linear-gradient(180deg,#cfe0f3 0%,#e4ecf6 48%,#eef1ea 100%)}
+.hq3d .hq-title b{color:#051650;text-shadow:0 2px 14px rgba(255,255,255,.7)}
+.hq3d .hq-title span{color:#123499}
+.hq3d .hq-hint{color:#051650;opacity:.75;text-shadow:0 1px 8px rgba(255,255,255,.8)}
