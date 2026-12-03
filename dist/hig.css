@@ -1,0 +1,32 @@
+/* Apple HIG refinements for the home page: legibility, tap targets and Increase Contrast.
+   The look stays the same; only sizes, hit areas and contrast under the system setting change.
+   Sources: accessibility.md (Vision, Mobility), typography.md (Ensuring legibility), buttons.md (Best practices). */
+
+/* Legibility: small labels at 12px or more (HIG minimum 11 pt), nothing people read under that */
+.eyebrow{font-size:.78rem}
+.hero-chip small{font-size:.75rem}
+.hero-stats dd{font-size:.8rem}
+.rm-label,.rm-label b{font-size:.78rem}
+@media (max-width:600px){
+  .lever-proof span{font-size:.8rem}
+  .leaks-band .leak .leak-fix{font-size:.84rem}
+}
+
+/* Tap targets: 44 x 44 pt hit regions without moving anything on screen */
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+header .brand{min-height:44px;align-items:center}
+.textlink{display:inline-block;padding:12px 0;margin:-12px 0}
+footer a{padding:12px}
+#inquiry select{min-height:44px}
+
+/* Increase Contrast: muted text gets stronger when people ask for more contrast */
+@media (prefers-contrast:more){
+  .hero-stats dd,.hero-chip small,.leaks-band .leak p,.leaks-lead,.leak-art small,.leaks-band .leak-close{color:#ffffff}
+  .lever p,.leak p,.rm-step p,.lead{color:#0b1530}
+  .lever-proof span{color:#ffffff}
+  .leaks-band .leak{border-color:#8fa2ff}
+}
+
+/* Hierarchy: on wide screens the headline kept growing past its column and broke "More / customers." onto
+   two lines; capped so it reads as three lines at every desktop width (layout.md › Visual hierarchy) */
+@media (min-width:741px){.photo-hero h1{font-size:clamp(2.6rem,5.2vw,4.4rem)}}

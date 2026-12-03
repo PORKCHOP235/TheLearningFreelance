@@ -87,3 +87,97 @@
 .contact .lt-head{align-items:center}
 .contact .lt{width:104px;height:104px}
 @media(max-width:600px){.lt{width:80px;height:80px}.contact .lt{width:76px;height:76px}.lt-lg{width:140px;height:140px}}
+
+/* ---------- Phones and tablets: the art fits the screen and the interactions work by touch ---------- */
+/* Touch screens have no hover: each service card plays its little animation once it scrolls into view */
+@media (hover:none){
+  .lever.is-in .lv-p{transform:translateX(22px);transition-delay:.6s}
+  .lever.is-in .lv-people>g:nth-child(1) .lv-p{transition-delay:.72s}
+  .lever.is-in .lv-mag{transform:rotate(-8deg) scale(1.06);transition-delay:.6s}
+  .lever.is-in .lv-check{transform:scale(1);transition-delay:.9s}
+  .lever.is-in .lv-coin{transform:rotate(-12deg) scale(1.08);transition-delay:.6s}
+  .lever.is-in .lv-chat{transform:translateY(-4px);transition-delay:.6s}
+  .lever.is-in .lv-mail{transform:translate(8px,-4px) rotate(-8deg);transition-delay:.6s}
+  .lever.is-in .lv-star{transform:rotate(72deg) scale(1.2);transition-delay:.8s}
+}
+/* Leak counter that stays in view while the problems are tapped (phones and tablets) */
+.leak-sticky{display:none}
+@media (max-width:900px){
+  .leak-sticky{position:sticky;top:76px;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:22px auto 0;padding:9px 16px;border-radius:999px;background:#0a1d5c;border:1px solid #2a3f8f;box-shadow:0 10px 24px rgba(0,7,45,.35);color:#dfe3f4;font:600 .88rem Inter,Arial,sans-serif}
+  .leak-sticky b{font:800 1rem Geist,Arial,sans-serif;color:#fff}
+  .leak-sticky .dots{display:flex;gap:5px}
+  .leak-sticky .dots i{width:10px;height:10px;border-radius:50%;background:#2a3f8f;transition:background .3s}
+  .leak-sticky .dots i.on{background:#22c55e}
+  .leak-sticky.done{border-color:#22c55e;color:#bbf7d0}
+  .leaks-band .leak-grid{margin-top:16px}
+  .lv-art{max-width:440px}
+}
+@media (max-width:600px){
+  .leak-art svg{max-width:240px}
+  .ct-art{max-width:300px;margin-left:auto;margin-right:auto;padding-right:14px}
+}
+@media (max-width:380px){
+  .photo-hero h1 em{white-space:normal}
+}
+
+/* ---------- Phones: compact leak cards and service cards (desktop unchanged) ---------- */
+@media (max-width:600px){
+  /* Leaks: a smaller bucket, cards as tight rows with the icon beside the title */
+  .leaks-lead{font-size:.98rem}
+  .leak-art{gap:2px}
+  .leak-art svg{max-width:230px}
+  .leak-meter{font-size:.85rem}
+  .leak-meter b{font-size:1.05rem}
+  .leaks-band .leak-grid{gap:10px}
+  .leaks-band .leak{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:14px 16px 0;border-radius:14px}
+  .leaks-band .leak-ico{grid-row:1/span 2;margin:2px 0 0}
+  .leaks-band .leak-ico svg{width:24px;height:24px}
+  .leaks-band .leak h3{font-size:1.02rem;margin:0 0 4px}
+  .leaks-band .leak > p:not(.leak-fix){margin:0 0 12px;font-size:.86rem;line-height:1.45}
+  .leaks-band .leak .leak-fix{grid-column:1/-1;margin:0 -16px;padding:10px 16px 12px;font-size:.8rem}
+  .leak-fix i{width:18px;height:18px;background-size:10px}
+  .leak-close{font-size:1rem;margin-top:18px}
+  /* Service cards: a small drawing, tighter text, the proof numbers side by side */
+  .lever-grid{gap:12px;margin-top:20px}
+  .lever{padding:18px;border-radius:16px}
+  .lv-art{width:auto;height:92px;max-width:100%;margin:0 0 10px;border-radius:12px}
+  .lever h3{font-size:1.22rem;margin:6px 0 6px}
+  .lever p{font-size:.88rem;line-height:1.5;margin:0 0 14px}
+  .lever-proof{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;padding:12px 14px;border-radius:12px}
+  .lever-proof strong{font-size:1.4rem}
+  .lever-proof span{font-size:.74rem;line-height:1.3}
+  .lever-proof div+div{padding-top:0;border-top:0;padding-left:12px;border-left:1px solid #ffffff22}
+}
+
+@media (max-width:600px){.leak-sticky{margin-top:12px}.leaks-band .leak-grid{margin-top:10px}}
+
+
+/* Service cards: compact looping motion graphics (Lottie) in place of the still drawings */
+.lv-anim{display:block;width:100%;max-width:300px;aspect-ratio:440/240;margin:0 0 14px;border-radius:14px;overflow:hidden}
+.lv-anim svg{display:block;width:100%!important;height:100%!important}
+@media (max-width:600px){.lv-anim{max-width:220px;margin:0 0 10px}}
+/* Leak tank (replaces the cartoon bucket): flat tank, waving liquid, level and figure follow data-fixed */
+.leak-art .la-drop{stroke:none}
+.la-k{font:700 14px Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;fill:#dfe3f4}
+.la-pct{font:800 68px Geist,Arial,sans-serif;letter-spacing:-.04em;fill:#fff;opacity:0;transition:opacity .35s}
+.leak-art[data-fixed="0"] .la-pct[data-n="0"],.leak-art[data-fixed="1"] .la-pct[data-n="1"],.leak-art[data-fixed="2"] .la-pct[data-n="2"],.leak-art[data-fixed="3"] .la-pct[data-n="3"],.leak-art[data-fixed="4"] .la-pct[data-n="4"]{opacity:1}
+.la-liquid{transform:translateY(158px);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.leak-art[data-fixed="1"] .la-liquid{transform:translateY(136px)}
+.leak-art[data-fixed="2"] .la-liquid{transform:translateY(114px)}
+.leak-art[data-fixed="3"] .la-liquid{transform:translateY(92px)}
+.leak-art[data-fixed="4"] .la-liquid{transform:translateY(68px)}
+.la-wave{animation:la-wave 3.2s linear infinite}
+.la-wave-b{animation-duration:4.6s;animation-direction:reverse;opacity:.9}
+.la-wave-b path{transform:translate(-54px,-7px)}
+@keyframes la-wave{to{transform:translateX(-108px)}}
+.la-patch rect{transform-box:fill-box}
+.la-edge{transition:stroke .4s,stroke-opacity .4s}
+.leak-art.all-fixed .la-edge{stroke:#c9a227;stroke-opacity:1}
+@media(prefers-reduced-motion:reduce){.la-wave{animation:none!important}}
+
+/* Leak section: the coin video in place of the tank */
+.leak-video .lv-frame{position:relative;width:100%;max-width:480px;border-radius:18px;overflow:hidden;border:1px solid rgba(169,184,255,.25);background:#0a1d5c}
+.leak-video video{display:block;width:100%;height:auto;aspect-ratio:772/430;object-fit:cover}
+.leak-video .lv-back{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .2s linear}
+.leak-video.is-back .lv-back{opacity:1}
+.leak-video.all-fixed .lv-frame{border-color:#c9a227}

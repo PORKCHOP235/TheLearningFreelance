@@ -10,3 +10,8 @@ All third-party 3D models are by Kenney (www.kenney.nl), licensed Creative Commo
 | Food Kit | https://kenney.nl/assets/food-kit | CC0 1.0 | dist/hq/models/food/ (9 GLB) |
 
 Three.js r170 (MIT) is bundled into dist/hq3d.js.
+
+## People (realistic office team)
+- Ultimate Modular Men Pack and Ultimate Modular Women Pack by Quaternius (quaternius.com), CC0 1.0.
+  Packed for the web by `tools/pack_people.py` into `dist/hq/models/people/` (parts and three clips only);
+  portraits in `dist/hq/models/people/avatars/` are rendered from the same models.

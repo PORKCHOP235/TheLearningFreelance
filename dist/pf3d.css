@@ -1,0 +1,24 @@
+/* Portfolio 3D gallery: a curved wall of work around Jonel's avatar, warm dusk light */
+.pf3d{position:relative;height:min(92svh,860px);min-height:520px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 42%,#1f45e0 0%,#123499 34%,#051650 70%,#020a2b 100%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pf3d canvas{display:block;width:100%;height:100%;cursor:grab;outline:none}
+.pf3d-copy{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(18px,4vh,40px);z-index:2;pointer-events:none;color:#fff;max-width:min(520px,80vw)}
+.pf3d-kicker{margin:0 0 6px;font:700 .78rem Geist,Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a227}
+.pf3d-title{margin:0;font:800 clamp(1.6rem,3.4vw,2.8rem)/1.05 Geist,Inter,Arial,sans-serif;letter-spacing:-.03em;text-shadow:0 4px 24px rgba(2,10,43,.6)}
+.pf3d-hint{margin:10px 0 0;font:500 .9rem Inter,Arial,sans-serif;color:#c9d4ff}
+.pf3d-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#fff;font:600 1rem Inter,Arial,sans-serif;pointer-events:none;transition:opacity .4s}
+.pf3d.pf3d-ready .pf3d-loading{opacity:0}
+.pf3d.pf3d-failed{display:none}
+@media (max-width:640px){.pf3d{height:62svh;min-height:420px}.pf3d-hint{font-size:.82rem}}
+
+/* Centered, curved title that follows the arc of the wall */
+.pf3d-copy{left:50%;right:auto;bottom:clamp(8px,2.5vh,28px);transform:translateX(-50%);width:min(1100px,96vw);max-width:none;text-align:center}
+.pf3d-copy svg{display:block;width:100%;height:auto;overflow:visible}
+.pf3d-copy .pf3d-kicker{margin:0;font:700 22px Geist,Inter,Arial,sans-serif;letter-spacing:.32em;fill:#c9a227;text-transform:none}
+.pf3d-copy .pf3d-title{font:800 64px Geist,Inter,Arial,sans-serif;letter-spacing:-.02em;fill:#fff;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(2,10,43,.7))}
+.pf3d-copy .pf3d-hint{margin:-6px 0 0;text-align:center}
+@media (max-width:640px){.pf3d-copy .pf3d-kicker{font-size:26px}.pf3d-copy .pf3d-title{font-size:68px}.pf3d-copy .pf3d-hint{margin-top:-2px}}
+.pf3d-copy{width:min(960px,92vw)}
+.pf3d-copy .pf3d-kicker{letter-spacing:.22em}
+@media (min-width:641px){.pf3d-copy .pf3d-title{font-size:58px}}
+.pf3d-copy{width:min(960px,92vw,120svh)}
+@media (max-height:720px) and (min-width:641px){.pf3d-copy{bottom:-6px}.pf3d-copy .pf3d-hint{display:none}}

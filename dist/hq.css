@@ -588,3 +588,17 @@
 .hq3d .hq-title b{color:#051650;text-shadow:0 2px 14px rgba(255,255,255,.7)}
 .hq3d .hq-title span{color:#123499}
 .hq3d .hq-hint{color:#051650;opacity:.75;text-shadow:0 1px 8px rgba(255,255,255,.8)}
+
+/* v22 realistic people: readable name tags and bubbles, portrait avatars in the card */
+.lbl .tag-pill{padding:7px 13px;font-size:12px;gap:8px}
+.lbl .tag-pill small{font-size:11px}
+.lbl .tag-bubble{max-width:270px;padding:10px 13px;font:500 13px/1.45 Inter,Arial,sans-serif}
+.lbl .tag-bubble b{font-size:11px;letter-spacing:.04em;margin-bottom:3px}
+.hq-card-img{object-fit:cover;object-position:center 30%;padding:0;border-radius:inherit}
+.lbl .tag-bubble{transform:translate(-50%,calc(-100% - 40px))}
+
+/* v23 AI hub at dusk: night sky behind the building, light title text */
+.hq3d{background:radial-gradient(ellipse 90% 70% at 50% 35%,#24369a 0%,#121d63 48%,#070b2a 100%)}
+.hq3d .hq-title b{color:#fff;text-shadow:0 4px 20px rgba(0,7,45,.6)}
+.hq3d .hq-title span{color:#a9c8ff}
+.hq3d .hq-hint{color:#dfe7ff;opacity:.8;text-shadow:none}
