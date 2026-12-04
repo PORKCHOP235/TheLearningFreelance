@@ -974,9 +974,9 @@
 .ea-portrait {
   position: absolute;
   z-index: 1;
-  top: 24cqw;
-  left: -10cqw;
-  height: calc(100% - 24cqw);
+  top: 16cqw;
+  left: -8cqw;
+  height: calc(100% - 16cqw);
   width: auto;
   max-width: none;
 }
@@ -1381,10 +1381,10 @@
     --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
     --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
     --ea-head: calc(55 * var(--ea-u));
-    --ea-portrait-max: max(660 * var(--ea-u), 560px);
+    --ea-portrait-max: max(738 * var(--ea-u), 640px);
 
     /* The portrait keeps its place against MONROE (which is set from the right edge), never nearer than 221px */
-    --ea-portrait-left: max(100cqw - 1090 * var(--ea-u), 180px);
+    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
     --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
     /* The name's two lines: ELIAS's cap top, then MONROE's, then MONROE's baseline */

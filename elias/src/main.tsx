@@ -78,9 +78,9 @@ const props: EliasProps = {
   },
   portrait: {
     src: 'jonel-hero-cutout.webp',
-    width: 1225,
-    height: 1175,
-    alt: 'Jonel Enad in a white shirt, smiling'
+    width: 592,
+    height: 751,
+    alt: 'Jonel Enad in a dark blazer and light blue shirt, smiling'
   },
   books: BOOKS,
   bookCard: { href: 'services.html', open: 'Open', close: 'Close and show the next', folio: '1' },
@@ -101,8 +101,7 @@ const props: EliasProps = {
   },
   socialLinks: [
     { label: 'Growth review', href: '#contact' },
-    { label: 'Results', href: '#work' },
-    { label: 'How it works', href: '#how' }
+    { label: 'See the results', href: '#work' }
   ],
   motion: { cursor: { readLabel: 'Open' } }
 }
