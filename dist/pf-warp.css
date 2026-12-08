@@ -1,0 +1,33 @@
+/* Portfolio hero: copy over a flat navy stage, the Warp Carousel below it */
+.pf-warp{position:relative;overflow:hidden;background:#051650;color:#fff;padding-top:clamp(28px,5vh,56px);display:flex;flex-direction:column;min-height:calc(100svh - 97px)}
+.pf-warp-copy{display:grid;justify-items:center;text-align:center;gap:14px;position:relative;z-index:1}
+.pf-warp-kicker{margin:0;font:700 .78rem/1 Geist,Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a227}
+.pf-warp-title{margin:0;max-width:16ch;font:800 clamp(2.3rem,4.6vw,4rem)/1 Geist,Inter,Arial,sans-serif;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.pf-warp-sub{margin:4px 0 0;max-width:48ch;font:400 1.05rem/1.55 Inter,Arial,sans-serif;color:#c9d2f5}
+.pf-warp-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.pf-warp-actions .button{background:#fff;color:#051650}
+.pf-warp-actions .button:hover{background:#e6eaff}
+.pf-warp-actions .button.outline{background:transparent;color:#fff;border-color:#2c4392}
+.pf-warp-actions .button.outline:hover{background:#0b2270;border-color:#5f77ff}
+.pf-warp-stage{position:relative;flex:1 1 auto;min-height:420px;max-height:640px;margin-top:clamp(4px,1vh,16px)}
+.pf-warp-hint{position:relative;margin:0 0 18px;text-align:center;font:500 .82rem/1 Inter,Arial,sans-serif;color:#8d9ac8;pointer-events:none;z-index:1}
+
+/* The carousel element (styles the vendor script expects) */
+.warp-carousel{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.warp-carousel:active{cursor:grabbing}
+.warp-carousel:focus-visible{box-shadow:inset 0 0 0 3px #5f77ff}
+.warp-carousel-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.warp-carousel-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Keep the carousel at its designed 720:440 stage, so the edge column is never smeared across a wide screen;
+   its sides fade into the navy */
+.pf-warp-stage{display:flex;justify-content:center;align-items:stretch}
+.pf-warp-stage .warp-carousel{flex:none;width:auto;height:auto;aspect-ratio:720/440;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+
+/* Phones: the stage runs wider than the screen so the front card stays readable; the side cards crop */
+@media (max-width:640px){
+  .pf-warp-sub{font-size:.98rem}
+  .pf-warp{min-height:0}
+  .pf-warp-stage{flex:none;height:440px;margin-inline:-36%}
+  .pf-warp-actions .button{flex:1 1 100%}
+}

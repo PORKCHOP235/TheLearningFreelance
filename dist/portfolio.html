@@ -28,25 +28,20 @@
 <link rel="stylesheet" href="style.css">
 <script src="gallery.js" defer></script>
 <link rel="stylesheet" href="portfolio.css?v=11"><script src="portfolio.js?v=3" defer></script>
-<link rel="stylesheet" href="scroll.css"><script src="scroll.js" defer></script><link rel="stylesheet" href="refinement.css?v=5"><link rel="stylesheet" href="pf3d.css?v=7"><script src="gallery3d.js?v=9" defer></script></head>
+<link rel="stylesheet" href="scroll.css"><script src="scroll.js" defer></script><link rel="stylesheet" href="refinement.css?v=5"><link rel="stylesheet" href="pf-warp.css?v=5"><script src="vendor/warp-carousel/warp-carousel.js?v=1" defer></script><script src="pf-warp.js?v=3" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap nav"><a class="brand" href="index.html" aria-label="Virtual Business Management, home"><img src="vbm-mark.png" alt="" width="48" height="25"><span class="brand-text"><b>Virtual Business</b><small aria-hidden="true"><i>M</i><i>A</i><i>N</i><i>A</i><i>G</i><i>E</i><i>M</i><i>E</i><i>N</i><i>T</i></small><span class="sr-only"> Management</span></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="resources.html">Resources</a></nav><a class="button outline" href="index.html#contact">Let’s talk</a></header>
 <main id="main">
-  <section class="pf3d" id="pf3d" aria-label="My work: a wall of client photos, posters and videos. Drag to spin, select a project to open its case study.">
-    <canvas aria-hidden="true"></canvas>
-    <div class="pf3d-copy">
-      <svg viewBox="0 0 1000 330" role="img" aria-label="Portfolio, Jonel Enad. Creative work for real clients. Drag to explore, click a project to open it.">
-        <defs>
-          <path id="pf3d-arc-k" d="M 170 175 Q 500 15 830 175"/>
-          <path id="pf3d-arc-t" d="M 10 285 Q 500 55 990 285"/>
-        </defs>
-        <text class="pf3d-kicker"><textPath href="#pf3d-arc-k" startOffset="50%" text-anchor="middle">PORTFOLIO · JONEL ENAD</textPath></text>
-        <text class="pf3d-title"><textPath href="#pf3d-arc-t" startOffset="50%" text-anchor="middle">Creative work for real clients.</textPath></text>
-      </svg>
-      <p class="pf3d-hint">Drag to explore · Click a project to open it</p>
+  <section class="pf-warp" id="pf-hero" aria-label="Portfolio: results from my client work">
+    <div class="wrap pf-warp-copy">
+      <p class="pf-warp-kicker">Portfolio · Jonel Enad</p>
+      <p class="pf-warp-title">Creative work for real clients.</p>
+      <p class="pf-warp-sub">The numbers behind the restaurants and startups I work with. Drag the cards, or open a case study below.</p>
+      <div class="pf-warp-actions"><a class="button" href="#restaurant">See the case studies</a><a class="button outline" href="index.html#contact">Let’s talk</a></div>
     </div>
-    <p class="pf3d-loading">Loading the gallery…</p>
+    <div class="pf-warp-stage"><div data-warp></div></div>
+    <p class="pf-warp-hint">Drag or use the arrow keys</p>
   </section>
   <section class="pf-intro"><div class="wrap section">
     <p class="eyebrow"><span></span>Portfolio · Results and responsibilities</p>

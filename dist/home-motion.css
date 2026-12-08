@@ -1,0 +1,11 @@
+/* GSAP takes over the entrance motion on the home page (class set by home-motion.js) */
+.gs .hero-in,.gs .hw>span,.gs .reveal-in{animation:none}
+.gs .m-reveal{opacity:1;transform:none;transition:none}
+
+/* How: progress line drawn over the flat track as you scroll */
+.rm-line{position:absolute;z-index:0;left:24px;right:24px;top:22px;height:2px;background:#1735e8;transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+@media (max-width:1100px){.rm-line{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;transform:scaleY(var(--p,0));transform-origin:top}}
+@media (max-width:600px){.rm-line{left:17px}}
+
+/* Lenis drives the scroll; native smooth-scroll would fight it */
+html.lenis{scroll-behavior:auto}

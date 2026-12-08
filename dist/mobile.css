@@ -1,0 +1,45 @@
+/* Phone tidy-up. Loaded last so it only adjusts, never restyles. */
+
+/* Flat timeline line (no gradient) */
+.rm-steps::before{background:#d1d9ef}
+
+/* Services + How read as one block: no divider, no second top gap */
+.levers .m-actions{margin-top:20px}
+#how.how{border-top:0;padding-top:24px}
+
+/* One proof section: case studies, reels, then the content stack */
+.proof{border-top:1px solid #dce2ef}
+.proof .cases{margin-top:32px}
+.proof .reels-head{margin:56px 0 18px}
+.proof-work{margin-top:64px;padding-top:48px;border-top:1px solid #dce2ef}
+.proof-sub{margin:0 0 10px;font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em}
+.proof-work .ws-copy p{margin:0;color:#354263}
+
+/* About + video */
+.about-video{border-top:1px solid #dce2ef}
+.about-video .lead{margin-bottom:12px}
+.about-video .iv-copy p:not(.lead):not(.eyebrow){color:#354263;margin:0}
+
+@media (max-width:600px){
+  /* Leaks: one counter only. The sticky pill already shows it, so drop the copy under the video */
+  .leak-video figcaption .leak-meter{display:none}
+
+  /* How: tighter steps, smaller number dot, no extra icon tile */
+  .rm-head{gap:10px}
+  .rm-steps{margin-top:24px;gap:14px}
+  .rm-steps::before{left:17px}
+  .rm-step{grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+  .rm-num{width:36px;height:36px;font-size:.9rem;box-shadow:0 0 0 5px #f8faff}
+  .rm-ico{display:none}
+  .rm-top{margin-bottom:8px}
+  .rm-step h3{padding:16px 16px 4px;font-size:1.05rem}
+  .rm-step>p:not(.rm-result){padding:0 16px 14px}
+  .rm-result{padding:12px 14px}
+
+  /* About: drop the floating node graphic, keep the words */
+  .about .lt-lg{display:none}
+  .about{gap:16px}
+
+  /* Even breathing room between sections */
+  .section{padding-top:44px;padding-bottom:44px}
+}
