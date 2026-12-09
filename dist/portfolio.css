@@ -175,3 +175,10 @@
 .pf-pick-num{position:static;align-self:flex-start;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;background:var(--navy);color:#fff;font:700 .9rem Geist,Arial,sans-serif;margin-bottom:8px;box-shadow:0 10px 22px rgba(5,22,80,.2)}
 .pf-pick-body b{font-size:1.3rem}
 @media(max-width:900px){.pf-pick{flex-direction:column}}
+
+/* Flat brand colours: no gradients or heavy shadows on the portfolio (2026-12-08) */
+.pf-pick,.pf2-summary{background:#fff}
+.pf2-summary{box-shadow:none}
+.pf-pick-media{background:var(--navy)}
+.pf-pick-body::before{background:var(--electric)}
+.pf2-stats,.pf-cta{background:var(--navy);box-shadow:none}

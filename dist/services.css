@@ -230,3 +230,59 @@
 
 @media(max-width:900px){.sv-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}.sv-stat:nth-child(3){border-left:0;padding-left:0}.svc-cta{padding:36px 28px}}
 @media(prefers-reduced-motion:reduce){.sv-card,.sv-card:hover{transform:none}.sv-card:hover::before{animation:none}}
+
+/* ==========================================================================
+   Clean-up (2026-12-08): flat brand colours, quieter hover, no orbs,
+   gradient text or grid patterns.
+   ========================================================================== */
+.svc-intro{background:var(--pale)}
+.svc-photo img{box-shadow:none}
+.svc-photo-badge{box-shadow:0 10px 24px rgba(5,22,80,.12)}
+
+/* Service cards: flat white, one border, a calm 3px lift on hover */
+.sv-card{background:#fff;border:1px solid #dfe5f3;box-shadow:none}
+.sv-card::after{content:none}
+.sv-card::before{background:var(--electric);background-size:auto}
+.sv-card:hover{transform:translateY(-3px);border-color:#c3cdf2;box-shadow:0 14px 32px rgba(5,22,80,.08)}
+.sv-card:hover::before{animation:none}
+.svc-anim .sv-card.svc-reveal.is-in:hover{transform:translateY(-3px)}
+.sv-num{-webkit-text-stroke:0;color:#e6eaf6}
+.sv-ico{background:var(--electric);box-shadow:none}
+.sv-card:hover .sv-ico,.svc-anim .sv-card.is-in:hover .sv-ico{transform:none}
+
+/* Results strip: solid navy numbers on a flat ground */
+.sv-proof{background:#fff}
+.sv-stat b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--navy);-webkit-text-fill-color:currentColor}
+
+/* Process line and proof card */
+.svc-steps::before{background:var(--electric)}
+.st-proof{background:var(--navy)}
+
+/* Closing box: flat navy */
+.svc-cta{background:var(--navy);box-shadow:none}
+.svc-cta::before{content:none}
+.svc-cta .button{box-shadow:none}
+
+/* Phones: compact cards and steps */
+@media (max-width:600px){
+  .svc-intro h1{font-size:2.6rem}
+  .sv-simple{padding-block:44px}
+  .sv-simple h2{font-size:1.85rem}
+  .sv-simple .lead{font-size:.95rem}
+  .sv-grid{gap:10px;margin-top:22px}
+  .sv-card{padding:18px 16px 16px;border-radius:16px}
+  .sv-num{right:16px;top:16px;font-size:1.6rem}
+  .sv-ico{width:38px;height:38px;border-radius:10px;margin-bottom:10px}
+  .sv-ico svg{width:20px;height:20px}
+  .sv-card h3{font-size:1.12rem;margin-bottom:4px}
+  .sv-card p{min-height:0;margin-bottom:12px;font-size:.86rem;line-height:1.45}
+  .sv-card ul{padding-top:12px;gap:8px}
+  .sv-card li{font-size:.86rem;padding-left:24px}
+  .sv-card li::before{width:16px;height:16px;top:2px}
+
+  .svc-steps{margin-top:22px;gap:14px}
+  .svc-steps li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+  .svc-step-num{grid-row:1/3;width:36px;height:36px;margin:0;font-size:.85rem;border-width:3px}
+  .svc-steps h3{font-size:1.02rem;margin:4px 0 2px}
+  .svc-steps p{font-size:.86rem;line-height:1.45}
+}

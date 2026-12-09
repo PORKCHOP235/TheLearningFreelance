@@ -115,3 +115,61 @@
 .fl-card .lead{margin-bottom:0}
 @media(max-width:1000px){.resource-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.fl-card{padding:26px}}
+
+/* ==========================================================================
+   Clean-up (2026-12-08): one heading size, numbered workflow cards,
+   even card rows, flat brand colours, search bar below the menu.
+   ========================================================================== */
+
+/* One heading size for every section */
+#tool-stack h2,#start h2,#trends h2,#ai-team h2,#for-freelancers h2,#skills>h2{font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.045em;line-height:1.05}
+
+/* Photo panel: flat navy, no grid pattern */
+.resource-portrait{background:var(--navy)}
+.resource-portrait::after{content:none}
+
+/* Workflow steps: the number sits inside each card */
+.roadmap{counter-reset:step;list-style:none;padding-left:0}
+.roadmap li{counter-increment:step;position:relative;padding-top:64px}
+.roadmap li::before{content:counter(step);position:absolute;left:20px;top:20px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--electric);color:#fff;font:700 .9rem Geist,Inter,Arial,sans-serif}
+
+/* Card rows line up at the same height (an open card still takes the full row) */
+.resource-grid{align-items:stretch}
+.resource-grid article>details{height:100%}
+
+/* AI creative team panel: flat navy */
+#ai-team .hq-panel{background:var(--navy);box-shadow:none}
+
+/* Skills search and filters stay just under the menu when they stick */
+.library-tools:not([hidden]){top:97px}
+
+/* Phones: compact intro, cards and skills library */
+@media (max-width:600px){
+  .resource-intro .section{padding-top:24px}
+  .resource-portrait{max-width:300px;margin-bottom:20px}
+  .resource-intro h1{font-size:2.6rem}
+  .resource-intro .lead{font-size:.95rem}
+  .resource-index{gap:8px;padding-top:22px}
+  .resource-index a{padding:12px 12px 14px;border-radius:12px}
+  .resource-index b{font-size:.92rem}
+  .resource-index small{font-size:.76rem}
+  .resource-index .ri-fl{grid-column:1/-1}
+
+  #tool-stack h2,#start h2,#trends h2,#ai-team h2,#for-freelancers h2,#skills>h2{font-size:1.85rem}
+  #tool-stack .lead,#start .lead,#trends .lead,#ai-team .lead,#for-freelancers .lead,#skills>.lead{font-size:.95rem}
+  .stack-feature{padding:22px;gap:22px;border-radius:16px}
+
+  .roadmap,.resource-grid{gap:10px;margin-top:16px}
+  .roadmap li,.resource-grid article{padding:14px 16px;border-radius:12px}
+  .roadmap li{padding-top:52px}
+  .roadmap li::before{left:16px;top:14px;width:28px;height:28px;font-size:.8rem}
+  .roadmap h3,.resource-grid h3{font-size:1.05rem}
+  .roadmap p{font-size:.86rem;line-height:1.45}
+  .resource-article summary{gap:5px}
+  .resource-article summary>span:not(.tag):not(.read-label){font-size:.84rem;line-height:1.45}
+
+  .library-group{padding:24px 0 4px}
+  .library-head h3{font-size:1.2rem}
+  .library-head p{font-size:.84rem}
+  #skills .resource-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+}

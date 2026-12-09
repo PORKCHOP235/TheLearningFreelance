@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Home hero: headline and results on the left, retouched portrait on a
+   flat navy panel on the right. Site type (Geist / Inter), flat brand
+   colours, no gradients.
+   ========================================================================== */
+
+.ehero{
+  --eh-muted:#4a5478;
+  position:relative;
+  background:#f9faff;
+  color:var(--ink);
+}
+
+.eh-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:44px;
+  padding:40px 0 56px;
+}
+
+/* ---------- Copy ---------- */
+
+.eh-title{margin:0 0 22px;font:700 clamp(2.35rem,9.4vw,3.6rem)/1.02 Geist,Inter,Arial,sans-serif;letter-spacing:-.045em;color:var(--navy)}
+.eh-title>span{display:block}
+.eh-title>span:last-child{color:var(--electric)}
+
+.eh-lede{margin:0 0 28px;max-width:44ch;font-size:1.06rem;line-height:1.6;color:var(--eh-muted)}
+
+.eh-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.eh-actions .button{padding:14px 20px;font-size:.92rem}
+.eh-actions .textlink{font-size:.95rem;color:var(--navy)}
+
+.eh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:40px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.eh-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.eh-stats dd{margin:0;font:800 clamp(1.35rem,5.4vw,1.95rem)/1 Geist,Inter,Arial,sans-serif;letter-spacing:-.04em;color:var(--navy)}
+.eh-stats dt{font-size:.76rem;line-height:1.4;color:var(--eh-muted)}
+
+/* ---------- Portrait panel ---------- */
+.eh-photo{position:relative;margin:0;width:100%;max-width:440px;justify-self:center}
+.eh-panel{position:relative;aspect-ratio:5/6;border-radius:22px;background:var(--navy)}
+/* the head clears the panel top a little; the cut edge sits on the bottom */
+.eh-portrait{position:absolute;bottom:0;left:50%;height:106%;width:auto;max-width:none;translate:-50% 0;user-select:none;pointer-events:none}
+
+.eh-tag{position:absolute;left:-12px;bottom:28px;display:grid;gap:2px;padding:14px 18px 14px 30px;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(5,22,80,.14)}
+.eh-tag::before{content:"";position:absolute;left:16px;top:20px;width:6px;height:6px;border-radius:1px;background:var(--electric)}
+.eh-tag b{font:700 .98rem/1.2 Geist,Inter,Arial,sans-serif;letter-spacing:-.02em;color:var(--navy)}
+.eh-tag span{font-size:.78rem;line-height:1.3;color:var(--eh-muted)}
+
+/* ---------- Wide screens: two columns, one screen tall ---------- */
+@media(min-width:900px){
+  .ehero{--eh-h:clamp(440px,calc(100svh - 89px - 150px),600px)}
+  .eh-grid{
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    align-items:center;
+    gap:64px;
+    min-height:min(calc(100svh - 89px),820px);
+    padding:48px 0;
+  }
+  .eh-title{font-size:clamp(2.8rem,4.6vw,3.6rem)}
+  .eh-photo{max-width:none;width:min(100%,calc(var(--eh-h) * .86));justify-self:end}
+  .eh-panel{aspect-ratio:auto;height:var(--eh-h)}
+  .eh-tag{left:-36px;bottom:36px}
+}
+
+/* ---------- Entrance (script adds .eh-ready, then .is-in) ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .ehero.eh-ready .eh-in{transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .8s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+  .ehero.eh-ready:not(.is-in) .eh-in{opacity:0;transform:translateY(14px)}
+
+  /* the panel wipes up; the clip reaches past its top so the head can clear it */
+  .ehero.eh-ready .eh-panel{clip-path:inset(-20% -20% 0 -20%);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1) .15s}
+  .ehero.eh-ready:not(.is-in) .eh-panel{clip-path:inset(100% -20% 0 -20%)}
+
+  .ehero.eh-ready .eh-portrait{transition:transform 1.2s cubic-bezier(.16,1,.3,1) .3s,opacity .6s ease .3s}
+  .ehero.eh-ready:not(.is-in) .eh-portrait{transform:translateY(40px);opacity:0}
+
+  .ehero.eh-ready .eh-tag{transition:transform .8s cubic-bezier(.16,1,.3,1) .95s,opacity .5s ease .95s}
+  .ehero.eh-ready:not(.is-in) .eh-tag{transform:translateY(12px);opacity:0}
+}

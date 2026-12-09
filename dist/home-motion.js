@@ -57,8 +57,8 @@
     /* ---------- Header + hero (on load) ---------- */
     const hero = $('.photo-hero');
     const tl = gsap.timeline({ defaults: { ease: EASE } });
-    tl.from('header.nav, .nav', { y: -24, autoAlpha: 0, duration: .7 })
-      .from(hero.querySelector('img'), { autoAlpha: 0, duration: 1.4, ease: 'power2.out' }, 0)
+    tl.from('header.nav, .nav', { y: -24, autoAlpha: 0, duration: .7 });
+    if (hero) tl.from(hero.querySelector('img'), { autoAlpha: 0, duration: 1.4, ease: 'power2.out' }, 0)
       .from(hero.querySelector('.eyebrow'), { y: 16, autoAlpha: 0, duration: .6 }, .2)
       .from($$('.hw > span', hero), { yPercent: 115, duration: 1.05, ease: 'power4.out', stagger: .12 }, .3)
       .from(hero.querySelector('.photo-hero-copy > p:not(.eyebrow)'), { y: 20, autoAlpha: 0, duration: .8 }, .75)
@@ -67,10 +67,10 @@
 
     /* ---------- Section headings, eyebrows, leads ---------- */
     document.fonts.ready.then(() => {
-      $$('main section:not(.photo-hero) h2').forEach(h => splitHeading(h));
+      $$('main section:not(.photo-hero):not(.ehero):not(.eh-note) h2').forEach(h => splitHeading(h));
       ScrollTrigger.refresh();
     });
-    $$('main section:not(.photo-hero) .eyebrow').forEach(e => rise(e, e, { y: 14, duration: .6 }));
+    $$('main section:not(.photo-hero):not(.ehero) .eyebrow').forEach(e => rise(e, e, { y: 14, duration: .6 }));
     $$('.leaks-lead, .levers > .lead, .rm-head .lead, .leak-close, .contact-grid > div > p')
       .forEach(p => rise(p, p, { y: 20, delay: .15 }));
 

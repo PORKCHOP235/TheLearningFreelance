@@ -396,6 +396,134 @@
     ctx.restore();
   }
 
+  /* Media card (added for this site): a photo or the current video frame, cover-cropped, with a tag,
+     a title and a footer line over a navy scrim. */
+  function wrapLines(ctx, text, maxW, maxLines) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (ctx.measureText(t).width <= maxW || !line) line = t;
+      else {
+        lines.push(line);
+        line = w;
+        if (lines.length === maxLines) break;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function paintMediaCard(cv, card, family, src) {
+    const w = cv.width;
+    const h = cv.height;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const k = w / CW;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = card.fill || "#0b2270";
+    ctx.fillRect(0, 0, w, h);
+    const sw = src ? src.videoWidth || src.naturalWidth : 0;
+    const sh = src ? src.videoHeight || src.naturalHeight : 0;
+    if (sw && sh) {
+      const s = Math.max(w / sw, h / sh);
+      const dw = sw * s;
+      const dh = sh * s;
+      const fy = card.focusY == null ? 0.5 : card.focusY;
+      ctx.drawImage(src, (w - dw) / 2, (h - dh) * fy, dw, dh);
+    }
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.textBaseline = "alphabetic";
+    // compact: the media carries its own text, so keep only a slim bar at the bottom
+    if (card.compact) {
+      const top = CH - 40;
+      const cg = ctx.createLinearGradient(0, top - 14, 0, CH);
+      cg.addColorStop(0, "rgba(5, 22, 80, 0)");
+      cg.addColorStop(0.35, "rgba(5, 22, 80, 0.86)");
+      cg.addColorStop(1, "rgba(5, 22, 80, 0.94)");
+      ctx.fillStyle = cg;
+      ctx.fillRect(0, top - 14, CW, CH - top + 14);
+      if (card.tag) {
+        const tpx = sizeForCap(ctx, 700, family, 5.2, "H");
+        ctx.font = fontStr(700, tpx, family);
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0.6px";
+        ctx.fillStyle = card.footerColor || "#c9d2ff";
+        ctx.fillText(card.tag.toUpperCase(), 17, CH - 27);
+        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      }
+      const cpx = sizeForCap(ctx, 700, family, 8.6, "H");
+      ctx.font = fontStr(700, cpx, family);
+      ctx.fillStyle = "#ffffff";
+      const one = wrapLines(ctx, card.title, CW - 34, 1)[0] || "";
+      ctx.fillText(one, 17, CH - 13);
+      return;
+    }
+    // scrims so the copy always reads
+    let g = ctx.createLinearGradient(0, CH * 0.42, 0, CH);
+    g.addColorStop(0, "rgba(5, 22, 80, 0)");
+    g.addColorStop(0.55, "rgba(5, 22, 80, 0.72)");
+    g.addColorStop(1, "rgba(5, 22, 80, 0.94)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, CH * 0.42, CW, CH * 0.58);
+    g = ctx.createLinearGradient(0, 0, 0, 64);
+    g.addColorStop(0, "rgba(5, 22, 80, 0.5)");
+    g.addColorStop(1, "rgba(5, 22, 80, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, CW, 64);
+
+    // tag pill, top left
+    if (card.tag) {
+      const tpx = sizeForCap(ctx, 700, family, 5.4, "H");
+      ctx.font = fontStr(700, tpx, family);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0.6px";
+      const t = card.tag.toUpperCase();
+      const tw = ctx.measureText(t).width;
+      ctx.fillStyle = "rgba(5, 22, 80, 0.62)";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(14, 14, tw + 16, 17, 8.5);
+      else ctx.rect(14, 14, tw + 16, 17);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(t, 22, 25.3);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    }
+    // kind chip, top right: a play triangle for video, a frame for photo
+    ctx.fillStyle = "rgba(5, 22, 80, 0.62)";
+    ctx.beginPath();
+    ctx.arc(CW - 22.5, 22.5, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#ffffff";
+    if (card.video) {
+      ctx.beginPath();
+      ctx.moveTo(CW - 25, 18.5);
+      ctx.lineTo(CW - 25, 26.5);
+      ctx.lineTo(CW - 18.5, 22.5);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(CW - 27, 19, 9, 7);
+    }
+
+    // footer, then the title above it
+    const fpx = sizeForCap(ctx, 500, family, 6.4, "H");
+    ctx.font = fontStr(500, fpx, family);
+    ctx.fillStyle = card.footerColor || "#c9d2ff";
+    const footY = CH - 18;
+    if (card.footer) ctx.fillText(card.footer, 17, footY);
+    const ttl = sizeForCap(ctx, 700, family, 12.5, "H");
+    ctx.font = fontStr(700, ttl, family);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "-0.3px";
+    const lines = wrapLines(ctx, card.title, CW - 34, 2);
+    const lh = ttl * 1.12;
+    const lastY = footY - (card.footer ? fpx * 1.75 : 0);
+    ctx.fillStyle = "#ffffff";
+    lines.forEach((ln, i) => ctx.fillText(ln, 17, lastY - (lines.length - 1 - i) * lh));
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+  }
+
   function glowShape(pose) {
     const px = pose[0], pz = pose[1], ps = pose[2];
     const c = Math.cos(ps);
@@ -645,6 +773,14 @@ void main(){
     st.texW = w;
   }
 
+  // Re-upload one card (a photo that finished loading, or a new video frame)
+  function uploadLayer(st, i, cv) {
+    const { gl, tex } = st;
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, cv.width, cv.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  }
+
   /* ---------------- Canvas 2D fallback ---------------- */
   function drawFallback(ctx, w, h, unit, poses, canvases, bg, glows) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -781,7 +917,10 @@ void main(){
     wrap.append(canvas, live);
     const announce = () => {
       const f = list[mod(current, N)];
-      live.textContent = f ? `${f.title.replace("\n", " ")}: ${f.prefix || ""}${f.value}${f.unit || ""}. ${f.footer || ""}` : "";
+      if (!f) { live.textContent = ""; return; }
+      live.textContent = f.image || f.video
+        ? [f.title, f.tag, f.footer].filter(Boolean).join(". ")
+        : `${f.title.replace("\n", " ")}: ${f.value || ""}${f.unit || ""}. ${f.footer || ""}`;
     };
     announce();
 
@@ -802,16 +941,82 @@ void main(){
     const glowOverride = opts.glow ? parseColor(opts.glow) : null;
     const glowCols = list.map((c) => (glowOverride ? glowOverride : parseColor(c.glow || "#7fd0f0")));
 
+    // Photos and videos for media cards (a card with `image`, or `video` plus `poster`)
+    const media = list.map((card) => {
+      if (!card.image && !card.video) return null;
+      const m = { img: null, video: null, last: -1, played: false };
+      const still = card.image || card.poster;
+      if (still) {
+        m.img = new Image();
+        m.img.decoding = "async";
+        m.img.src = still;
+      }
+      if (card.video) {
+        const v = document.createElement("video");
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.preload = "none";
+        v.src = card.video;
+        m.video = v;
+      }
+      return m;
+    });
+    const sourceFor = (i) => {
+      const m = media[i];
+      if (!m) return null;
+      if (m.video && m.played && m.video.readyState >= 2) return m.video;
+      if (m.img && m.img.complete && m.img.naturalWidth) return m.img;
+      return null;
+    };
+    const paintOne = (cv, i) => {
+      const card = list[i];
+      if (media[i]) paintMediaCard(cv, card, font, sourceFor(i));
+      else paintCard(cv, card, font);
+    };
+    const paintLayer = (i) => {
+      if (!cardCanvases[i]) return;
+      paintOne(cardCanvases[i], i);
+      if (gls) uploadLayer(gls, i, cardCanvases[i]);
+    };
+
+    const maxTex = opts.maxTexture || 1024;
     const paintAll = (w) => {
-      cardCanvases = list.map((card) => {
+      cardCanvases = list.map((card, i) => {
         const cv = document.createElement("canvas");
         cv.width = w;
         cv.height = Math.round((w * CH) / CW);
-        paintCard(cv, card, font);
+        paintOne(cv, i);
         return cv;
       });
       texW = w;
       if (gls) uploadCards(gls, cardCanvases);
+    };
+    media.forEach((m, i) => {
+      if (m && m.img) m.img.addEventListener("load", () => { paintLayer(i); if (!raf) draw(performance.now() / 1000); }, { once: true });
+    });
+
+    // Only the card facing the viewer plays; the rest hold their poster or last frame
+    const syncVideos = () => {
+      const front = mod(Math.round(L.P), N);
+      const on = L.visible && !reduced && !disposed;
+      media.forEach((m, i) => {
+        if (!m || !m.video) return;
+        const want = on && i === front && L.mode !== "drag";
+        if (want && m.video.paused) {
+          m.video.preload = "auto";
+          const p = m.video.play();
+          if (p && p.then) p.then(() => { m.played = true; }).catch(() => {});
+          else m.played = true;
+        } else if (!want && !m.video.paused) m.video.pause();
+      });
+      const fm = media[front];
+      if (fm && fm.video && fm.played && !fm.video.paused && fm.video.readyState >= 2 && fm.video.currentTime !== fm.last) {
+        fm.last = fm.video.currentTime;
+        paintLayer(front);
+      }
+      return !!(fm && fm.video && !fm.video.paused);
     };
 
     let W = 0, H = 0, unit = 1;
@@ -823,7 +1028,7 @@ void main(){
       if (canvas.width !== W) canvas.width = W;
       if (canvas.height !== H) canvas.height = H;
       unit = Math.min(W / 720, H / 440);
-      const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)));
+      const want = Math.min(maxTex, Math.max(256, Math.round(CW * unit * 1.25)));
       if (want !== texW) paintAll(want);
     };
 
@@ -952,7 +1157,8 @@ void main(){
         goTo(lastIndex + stepN, true);
       }
       draw(now);
-      const busy = L.mode !== "rest" || auto;
+      const playing = syncVideos();
+      const busy = L.mode !== "rest" || auto || playing;
       if (busy) raf = requestAnimationFrame(loop);
     };
     function kick() {
@@ -992,6 +1198,7 @@ void main(){
         L.lastT = now;
       }
       L.visible = vis;
+      if (!vis) syncVideos();
       if (vis) kick();
     };
     let inView = true;
@@ -1123,6 +1330,7 @@ void main(){
           gls.gl.deleteTexture(gls.tex);
           gls.gl.deleteProgram(gls.prog);
         }
+        media.forEach((m) => { if (m && m.video) { m.video.pause(); m.video.removeAttribute("src"); m.video.load(); } });
         canvas.remove();
         live.remove();
       },
