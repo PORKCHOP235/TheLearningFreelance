@@ -5,8 +5,8 @@
   if (!el || !window.WarpCarousel) return;
 
   const GOLD = '#f2cf63';
-  const v = (n, title, tag, footer) => ({ title, tag, footer, compact: n.startsWith('clip-'), video: `media/work/${n}.mp4`, poster: `media/work/${n}.webp` });
-  const cards = [
+  const v = (n, title, tag, footer) => ({ title, tag, footer, compact: true, video: `media/work/${n}.mp4`, poster: `media/work/${n}.webp` });
+  const cards0 = [
     v('clip-artwiney', 'Art and Wine night', 'Restaurant · Event invite', 'Invite reel with the ticket details'),
     { title: 'Cinnamon roll making', tag: 'Bakery · Instagram reel', footer: '5.8M views', footerColor: GOLD,
       image: 'media/reel-cinnamon-rolls.webp' },
@@ -31,10 +31,12 @@
       image: 'media/work/img-32.webp' }
   ];
 
+  const cards = cards0.map(c => ({ ...c, compact: true }));
+
   WarpCarousel.mount(el, {
     cards,
-    background: '#051650',
-    glow: '#051650', // no coloured haze above and below the cards: flat navy
+    background: '#ffffff',
+    glow: '#ffffff', // no coloured haze above and below the cards
     warp: .12, // soft lens blur at the edges; 1 is the full neon flare
     font: 'Geist, Inter, Arial, sans-serif',
     interval: 4.2,

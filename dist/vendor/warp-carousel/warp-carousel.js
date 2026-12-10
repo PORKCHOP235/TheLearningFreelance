@@ -422,7 +422,7 @@
     if (!ctx) return;
     const k = w / CW;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = card.fill || "#0b2270";
+    ctx.fillStyle = card.fill || "#1c1c1e";
     ctx.fillRect(0, 0, w, h);
     const sw = src ? src.videoWidth || src.naturalWidth : 0;
     const sh = src ? src.videoHeight || src.naturalHeight : 0;
@@ -439,16 +439,16 @@
     if (card.compact) {
       const top = CH - 40;
       const cg = ctx.createLinearGradient(0, top - 14, 0, CH);
-      cg.addColorStop(0, "rgba(5, 22, 80, 0)");
-      cg.addColorStop(0.35, "rgba(5, 22, 80, 0.86)");
-      cg.addColorStop(1, "rgba(5, 22, 80, 0.94)");
+      cg.addColorStop(0, "rgba(0, 0, 0, 0)");
+      cg.addColorStop(0.35, "rgba(0, 0, 0, 0.55)");
+      cg.addColorStop(1, "rgba(0, 0, 0, 0.7)");
       ctx.fillStyle = cg;
       ctx.fillRect(0, top - 14, CW, CH - top + 14);
       if (card.tag) {
         const tpx = sizeForCap(ctx, 700, family, 5.2, "H");
         ctx.font = fontStr(700, tpx, family);
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0.6px";
-        ctx.fillStyle = card.footerColor || "#c9d2ff";
+        ctx.fillStyle = card.footerColor || "rgba(255, 255, 255, 0.78)";
         ctx.fillText(card.tag.toUpperCase(), 17, CH - 27);
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
       }
@@ -461,14 +461,14 @@
     }
     // scrims so the copy always reads
     let g = ctx.createLinearGradient(0, CH * 0.42, 0, CH);
-    g.addColorStop(0, "rgba(5, 22, 80, 0)");
-    g.addColorStop(0.55, "rgba(5, 22, 80, 0.72)");
-    g.addColorStop(1, "rgba(5, 22, 80, 0.94)");
+    g.addColorStop(0, "rgba(0, 0, 0, 0)");
+    g.addColorStop(0.55, "rgba(0, 0, 0, 0.45)");
+    g.addColorStop(1, "rgba(0, 0, 0, 0.7)");
     ctx.fillStyle = g;
     ctx.fillRect(0, CH * 0.42, CW, CH * 0.58);
     g = ctx.createLinearGradient(0, 0, 0, 64);
-    g.addColorStop(0, "rgba(5, 22, 80, 0.5)");
-    g.addColorStop(1, "rgba(5, 22, 80, 0)");
+    g.addColorStop(0, "rgba(0, 0, 0, 0.3)");
+    g.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, CW, 64);
 
@@ -479,7 +479,7 @@
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0.6px";
       const t = card.tag.toUpperCase();
       const tw = ctx.measureText(t).width;
-      ctx.fillStyle = "rgba(5, 22, 80, 0.62)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(14, 14, tw + 16, 17, 8.5);
       else ctx.rect(14, 14, tw + 16, 17);
@@ -489,7 +489,7 @@
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     }
     // kind chip, top right: a play triangle for video, a frame for photo
-    ctx.fillStyle = "rgba(5, 22, 80, 0.62)";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
     ctx.beginPath();
     ctx.arc(CW - 22.5, 22.5, 8.5, 0, Math.PI * 2);
     ctx.fill();
@@ -510,7 +510,7 @@
     // footer, then the title above it
     const fpx = sizeForCap(ctx, 500, family, 6.4, "H");
     ctx.font = fontStr(500, fpx, family);
-    ctx.fillStyle = card.footerColor || "#c9d2ff";
+    ctx.fillStyle = card.footerColor || "rgba(255, 255, 255, 0.78)";
     const footY = CH - 18;
     if (card.footer) ctx.fillText(card.footer, 17, footY);
     const ttl = sizeForCap(ctx, 700, family, 12.5, "H");
@@ -633,9 +633,11 @@ vec4 shadeCard(vec4 pose, vec2 ps, float fx, float fy, out float depth){
   if (d > fp) return vec4(0.0);
   float cov = clamp(0.5 - d / fp, 0.0, 1.0);
   if (cov <= 0.0) return vec4(0.0);
-  vec2 uv = vec2(s / CW + 0.5, 0.5 - y / CH);
-  vec4 tex = textureGrad(uTex, vec3(uv, pose.w), vec2(fs / CW, 0.0), vec2(0.0, fyc / CH));
   depth = t;
+  // seen from behind (screen x runs backwards across the card): show the picture the right way round, never mirrored
+  vec2 uv = vec2(s / CW + 0.5, 0.5 - y / CH);
+  if (dsdk < 0.0) uv.x = 1.0 - uv.x;
+  vec4 tex = textureGrad(uTex, vec3(uv, pose.w), vec2(fs / CW, 0.0), vec2(0.0, fyc / CH));
   return vec4(tex.rgb, 1.0) * cov;
 }
 
